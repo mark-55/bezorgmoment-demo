@@ -72,6 +72,7 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 @media(hover:hover){.slot:hover,.chip:not(.active):hover,.linebtn:hover,.icon:hover{background:#f9f9f5}.primary:hover{background:#346b1b}}
 .nav{display:grid;grid-template-columns:repeat(5,1fr);padding:7px 0 calc(10px + var(--safe));border-top:1px solid #f6f4f2;flex:none;background:#fff}
 .nav button{gap:4px;color:#625b56;flex-direction:column;position:relative;font-size:.75rem;min-height:49px;letter-spacing:-.025em}
+.nav button:disabled{color:#999490;opacity:1;cursor:default;pointer-events:none;transform:none}
 .nav button.active{color:var(--red);-webkit-text-stroke:.25px currentColor}
 .badge{position:absolute;top:-2px;left:calc(50% + 6px);color:white;background:var(--red);border-radius:12px;min-width:18px;font-size:.72rem;line-height:15px;padding:0 3px;border:1.5px solid white;-webkit-text-stroke:0}
 .listHead{padding:16px 0 7px}
@@ -390,7 +391,7 @@ function slotPrice(d,i){
  return d===0||s.model==='C'?slotPlan[d].slots[i].price:0;
 }
 const slotDue=(d,i)=>s.member&&d!==0?0:slotPrice(d,i);
-let s={view:'start'},currentModal='',lastFocus,toastTimer,previousView='basket';
+let s={view:'start'},currentModal='',lastFocus,toastTimer;
 function fresh(model){
  s={model,view:'basket',q:new Map(original),member:false,day:settings.firstDay,chosen:null,query:'',favorites:new Set([13,1,3,18,0,22,6]),note:''};
  render('end');
@@ -418,7 +419,12 @@ function screenHeader(title,sub='',isBasket=false){
 }
 function nav(){
  const {count}=calc();
- return `<nav class="nav" aria-label="Hoofdnavigatie">${[['home','Ontdek'],['heart','Favorieten'],['pot','Koken'],['search','Zoeken'],['truck',s.chosen?slotPlan[s.chosen.d].name:'Mandje']].map(([key,title])=>btn('nav:'+key,`${ic(key,25)}${key==='truck'&&count?`<span class="badge">${count}</span>`:''}<span>${title}</span>`,key===(s.view==='shop'?s.tab:'truck')?'active':'',title)).join('')}</nav>`;
+ const inactive=[['home','Ontdek'],['heart','Favorieten'],['pot','Koken'],['search','Zoeken']]
+  .map(([icon,title])=>`<button type="button" disabled>${ic(icon,25)}<span>${title}</span></button>`).join('');
+ const title=s.chosen?slotPlan[s.chosen.d].name:'Mandje';
+ const badge=count?`<span class="badge">${count}</span>`:'';
+ const basket=btn('return',`${ic('truck',25)}${badge}<span>${title}</span>`,'active',title,'aria-current="true"');
+ return `<nav class="nav" aria-label="Hoofdnavigatie">${inactive}${basket}</nav>`;
 }
 function photo(id,cls='tile',extra=''){
  const p=products[id];
@@ -495,7 +501,7 @@ function slots(){
  <div class="days" aria-label="Bezorgdag">${chips}</div><div class="pad">${body}${!today&&bySlot?familyLink():''}</div></div>`+nav();
 }
 function catalog(){
- let ids=s.tab==='heart'?[...s.favorites]:s.tab==='pot'?[18,16,6,14,15,20,19,4,11]:[...new Set([...suggestions,18,19,22,20,21,0,14,15,16,17])];
+ let ids=[...new Set([...suggestions,18,19,22,20,21,0,14,15,16,17])];
  if(s.query)ids=ids.filter(i=>products[i].slice(0,2).join(' ').toLowerCase().includes(s.query.toLowerCase().trim()));
  return ids.length?ids.map(i=>{const [name,brand,size,price]=products[i],qtyNow=s.q.get(i);
  return `<div class="shopItem">${btn('item:'+i,photo(i,'tile')+`<span class="name">${name}</span><span class="price">${money(price)}</span><span class="small">${brand} · ${size}</span>`,'prodText column')}${qtyNow?qty(i):btn('more:'+i,ic('plus',20),'secondary','Voeg '+name+' toe')}</div>`}).join(''):'<p class="muted">Geen producten gevonden.</p>';
@@ -503,7 +509,7 @@ function catalog(){
 function shop(){
  const {subtotal,m,ok,bySlot,due,today}=calc();
  let msg=!ok?'Nog '+money(m.min-subtotal)+' om te bestellen':due&&!bySlot?'Nog '+feeGap(m.limit-subtotal)+(s.model==='A'?(today?' en je bespaart €2,95':' voor gratis bezorging'):' en de toeslag vervalt'):'';
- return screenHeader(({search:'Zoeken',heart:'Favorieten',pot:'Koken',home:'Ontdek'})[s.tab])+`<div class="scroll pad">${s.tab==='pot'?'<h2>Voor het avondeten</h2>':s.tab==='heart'?'':'<input id="query" type="search" value="'+esc(s.query)+'" placeholder="Zoek een product" aria-label="Zoek een product">'}<div class="catalog">${catalog()}</div></div>
+ return screenHeader('Meer boodschappen')+`<div class="scroll pad"><input id="query" type="search" value="${esc(s.query)}" placeholder="Zoek een product" aria-label="Zoek een product"><div class="catalog">${catalog()}</div></div>
  <div class="dock shadow">${msg?`<p class="small green" style="text-align:center;margin:0 0 8px">${msg}</p>`:''}${primary('return',`Naar mijn mandje <span class="checkPrice">${money(subtotal)}</span>`)}</div>`+nav();
 }
 function done(){
@@ -598,15 +604,12 @@ function render(position='top'){
 }
 function home(){s={view:'start'};render()}
 function returnBasket(position='end'){s.view='basket';render(position)}
-function browse(tab='home'){
- if(s.view!=='shop'){previousView=s.view}
- s.view='shop';s.tab=tab;s.query='';render();
- if(tab==='search')$('#query').focus({preventScroll:true});
+function browse(){
+ s.view='shop';s.query='';render();
 }
 function back(){
  if(currentModal){if(currentModal==='note')review();else closeModal();return}
- if(s.view==='shop'&&previousView==='slots'&&calc().ok){s.view='slots';render()}
- else if(s.view==='slots'||s.view==='shop')returnBasket();
+ if(s.view==='slots'||s.view==='shop')returnBasket();
  else home();
 }
 function change(id,by){
@@ -637,9 +640,6 @@ function act(key){
  case 'reset':fresh(s.model);break;
  case 'menu':sheet('menu','Mijn mandje',`${choice('reset','reload','Opnieuw beginnen','Zet je mandje terug op €55')}${choice('home','list','Kies een ander scenario')}${choice('family','family','Picnic Family',s.member?'Actief':'Bekijk de voordelen')}`);break;
  case 'shop':browse();break;
- case 'nav':
-  if(value==='truck'){returnBasket();break}
-  browse(value);break;
  case 'item':item(id);break;
  case 'add':case 'more':case 'less':{
   const adding=action!=='less',fromModal=action==='add',area=$('.scroll');
