@@ -80,7 +80,7 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .prodText .name{display:inline;white-space:normal;overflow-wrap:anywhere;font-weight:550;line-height:1.2}
 .prodText .price{font-weight:500;-webkit-text-stroke:.22px currentColor}
 .prodText .small{font-size:.82rem;color:#726b65}
-.qty{flex:none;font-size:.94rem;font-weight:600;min-width:2.5rem;text-align:right;font-variant-numeric:tabular-nums}
+.qty{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:3rem;padding:.375rem .75rem;border-radius:999px;background:var(--soft);font-size:.94rem;font-weight:600;line-height:1.25rem;font-variant-numeric:tabular-nums}
 .rec{padding:20px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .rec h2,.pay h2{font-size:1.235rem}
 .rail{display:flex;gap:8px;overflow-x:auto;margin:13px calc(-1 * var(--pad)) 0;padding-inline:var(--pad)}
@@ -137,6 +137,14 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .sheet p{line-height:1.53;margin:10px 0 14px;color:#554e49;font-size:.97rem}
 .sheet .primary,.sheet .secondary{margin-top:15px}
 .sheet .small{font-size:.87rem}
+.sheet[data-sheet="fee"]{padding:16px 16px calc(16px + var(--safe));border-radius:24px 24px 0 0}
+.sheet[data-sheet="fee"] .handle{margin:0 auto 13px}
+.sheet[data-sheet="fee"] .sheetHead{min-height:31px;gap:8px}
+.sheet[data-sheet="fee"] .sheetHead h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.016em}
+.sheet[data-sheet="fee"] .sheetHead .icon{width:31px;height:31px}
+.sheet[data-sheet="fee"] p,.sheet .familyPrices{margin:0 0 13px;color:var(--muted);font-size:1rem;line-height:1.4375;letter-spacing:-.016em}
+.sheet[data-sheet="fee"] .family{padding:3px 0;min-height:27px;font-size:.875rem;line-height:1.5;letter-spacing:-.016em;margin-bottom:13px}
+.sheet[data-sheet="fee"] .primary{margin-top:0;min-height:51px}
 .sheet .center{text-align:center}
 .sheet .card{padding-block:12px;margin:10px 0 16px}
 .sheet .moneyrow{min-height:33px;font-size:1rem}
@@ -303,12 +311,12 @@ const models={
 function feeExplanation(model){
  const {limit,fee}=models[model];
  if(model==='C')return [
-   'De prijs voor bezorging hangt af van de drukte in jouw buurt.',
-   'Door onze wagentjes optimaal te benutten kunnen we ook gratis bezorgen.'
+   'Ook bij Picnic hebben we spits- en daluren.',
+   'De prijs voor bezorging hangt af van de drukte in jouw buurt. Kies je voor een rustig bezorgmoment, dan bezorgen we gratis.'
  ];
  const free=`Vanaf ${limit/100} is bezorging altijd gratis.`;
  if(model==='B')return [
-   'Omdat een kleine bestelling bezorgen relatief duur is, betaal je een toeslag.',
+   `Om ook kleine mandjes te kunnen bezorgen betaal je een toeslag van ${money(fee)}.`,
    free
  ];
  return [`Onder ${limit/100} betaal je ${money(fee)} voor bezorging.`,free];
@@ -403,8 +411,12 @@ const slotDue=(d,i)=>s.member&&d!==0?0:slotPrice(d,i);
 let s={view:'start'},currentModal='',lastFocus;
 function fresh(model){
  slotPlan=deliveryDays();
- s={model,view:'basket',q:new Map(original),member:false,day:firstAvailableDay(),chosen:null,note:''};
+ s={model,view:'basket',q:new Map(original),member:false,day:firstAvailableDay(),chosen:null,note:'',showSlotIntro:model==='C'};
  render('end');
+ if(model==='B'){
+  info('fee');
+  lastFocus=$('#action button');
+ }
 }
 function calc(){
  const m=models[s.model];
@@ -444,7 +456,7 @@ function photo(id){
 }
 function product(id){
  const [name,brand,size,price]=products[id], quantity=s.q.get(id);
- return `<div class="product">${photo(id)}<div class="prodText column"><span class="name">${name}</span><span class="price">${money(price*quantity)}</span><span class="small">${brand}<br>${size}</span></div><span class="qty">${quantity}×</span></div>`;
+ return `<div class="product">${photo(id)}<div class="prodText column"><span class="name">${name}</span><span class="price">${money(price*quantity)}</span><span class="small">${brand}<br>${size}</span></div><span class="qty">${quantity}</span></div>`;
 }
 function row(name,value,a='',total=false){
  const html=`<span class="inline">${name}${a?ic('info',16):''}</span><span class="price">${value}</span>`;
@@ -452,10 +464,10 @@ function row(name,value,a='',total=false){
  return a?btn(a,html,cls):`<div class="${cls}">${html}</div>`;
 }
 const familyBadge='<span class="familyBadge">Family</span>';
-function familyLink(){
- const {today,due,bySlot}=calc();
- const inSlots=s.view==='slots';
- if(s.member || (inSlots ? (!bySlot||s.day===0) : (today||!due)))return '';
+function familyLink(inFeeSheet=false){
+ const {today,due,bySlot,pending}=calc();
+ const show=inFeeSheet && pending || (s.view==='slots' ? bySlot && s.day!==0 : !today && due>0);
+ if(s.member || !show)return '';
  const message=s.model==='B'?'Kleine mandjes altijd gratis bezorgd met':'Altijd gratis bezorging met';
  return btn('family',`<span class="grow">${message} ${familyBadge}</span>${ic('next',16)}`,'family');
 }
@@ -465,7 +477,6 @@ function progress(){
  const goal=ok?m.limit:m.min,left=Math.max(0,goal-subtotal);
  let wording;
  if(!ok)wording=`Nog <b>${money(left)}</b> om te bestellen`;
- else if(s.model==='B')wording=due?`Nog <b>${money(left)}</b> en de toeslag vervalt`:'Geen toeslag voor je mandje';
  else wording=due?`Nog <b>${money(left)}</b> voor gratis bezorging`:'Je bezorging is gratis';
  return `<div class="barBox"><span class="wrap">${ic(left?(ok?'truck':'bag'):'check',20)}<span>${wording}</span></span><span class="track"><i style="width:${Math.min(100,subtotal/goal*100)}%"></i></span></div>`;
 }
@@ -518,7 +529,7 @@ function sheet(id,title,content){
  if(!currentModal)lastFocus=document.activeElement;
  currentModal=id;
  app.inert=true;
- overlay.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalHeading" tabindex="-1"><div class="handle"></div>
+ overlay.innerHTML=`<div class="sheet" data-sheet="${id}" role="dialog" aria-modal="true" aria-labelledby="modalHeading" tabindex="-1"><div class="handle"></div>
  <div class="wrap sheetHead"><h2 id="modalHeading">${title}</h2>${iconBtn('close','close','Sluiten',19)}</div>${content}</div>`;
  $('.sheet').focus({preventScroll:true});
 }
@@ -539,14 +550,20 @@ function familySheet(){
  const truck='<path transform="translate(5.474 5.474) scale(1.71053)" d="M8.25 17.25C8.25 16.8358 7.91421 16.5 7.5 16.5C7.08579 16.5 6.75 16.8358 6.75 17.25C6.75 17.6642 7.08579 18 7.5 18C7.91421 18 8.25 17.6642 8.25 17.25ZM17.25 17.25C17.25 16.8358 16.9142 16.5 16.5 16.5C16.0858 16.5 15.75 16.8358 15.75 17.25C15.75 17.6642 16.0858 18 16.5 18C16.9142 18 17.25 17.6642 17.25 17.25ZM3.75 13.5V7.5C3.75 6.25736 4.75736 5.25 6 5.25H11.625C12.6043 5.25 13.435 5.87657 13.7441 6.75H15C17.8995 6.75 20.25 9.10051 20.25 12V12.75C20.25 13.5574 19.9296 14.2914 19.4111 14.8301C19.1239 15.1284 18.649 15.1378 18.3506 14.8506C18.0524 14.5633 18.0439 14.0884 18.3311 13.79C18.5913 13.5197 18.75 13.1541 18.75 12.75V12C18.75 9.92893 17.0711 8.25 15 8.25H13.875V15.375C13.875 15.7892 13.5392 16.125 13.125 16.125H10.875C10.4608 16.125 10.125 15.7892 10.125 15.375C10.125 14.9608 10.4608 14.625 10.875 14.625H12.375V7.5C12.375 7.08579 12.0392 6.75 11.625 6.75H6C5.58579 6.75 5.25 7.08579 5.25 7.5V13.5C5.25 13.6907 5.32041 13.8634 5.4375 13.9961C5.7114 14.3067 5.68157 14.7807 5.37109 15.0547C5.06054 15.3286 4.58654 15.2988 4.3125 14.9883C3.96293 14.5921 3.75 14.07 3.75 13.5ZM9.75 17.25C9.75 18.4926 8.74264 19.5 7.5 19.5C6.25736 19.5 5.25 18.4926 5.25 17.25C5.25 16.0074 6.25736 15 7.5 15C8.74264 15 9.75 16.0074 9.75 17.25ZM18.75 17.25C18.75 18.4926 17.7426 19.5 16.5 19.5C15.2574 19.5 14.25 18.4926 14.25 17.25C14.25 16.0074 15.2574 15 16.5 15C17.7426 15 18.75 16.0074 18.75 17.25Z"/>';
  rows.splice(3,0,[delivery,truck,true]);
  const benefits=rows.map(([label,icon,highlight])=>`<li${highlight?' class="familyPerk"':''}><svg aria-hidden="true" width="38" height="38" viewBox="0 0 52 52" fill="currentColor">${icon}</svg><span>${label}</span></li>`).join('');
- sheet('family','De voordelen van Picnic Family',`<ul class="benefits">${benefits}</ul>${primary('close','Sluiten')}`);
+ const prices='<p class="familyPrices"><strong>7.99</strong> per maand<br>of <strong>71.88</strong> per jaar (5.99 per maand)</p>';
+ sheet(currentModal==='fee'?'familyFromFee':'family','De voordelen van Picnic Family',`${prices}<ul class="benefits">${benefits}</ul>${primary('close','Sluiten')}`);
 }
 function info(k){
  const {m,due,today}=calc();
  if(k==='recycle')sheet(k,'Statiegeld &amp; recyclingbijdrage',
   `<div class="card">${row('Statiegeld tasjes',money(bagDeposit))}${row('Recyclingbijdrage tasjes',money(recycling))}${row('Totaal',money(bagDeposit+recycling),'',true)}</div>
   <p>Lever je de tasjes weer in? Dan krijg je je statiegeld terug. Met de recyclingbijdrage geven we tasjes een nieuw leven.</p>${primary('close','Begrepen')}`);
- if(k==='fee')sheet(k,s.model==='B'?`Nieuw: Bestel vanaf ${m.min/100} euro`:m.label,feeExplanation(s.model).map(p=>`<p>${p}</p>`).join('')+familyLink()+primary('close','Begrepen'));
+ if(k==='fee'){
+  const title=s.model==='B'?`Nieuw: Bestel vanaf ${m.min/100} euro`:m.label;
+  const [lead,detail]=feeExplanation(s.model);
+  const intro=s.model==='C'?`<strong>${lead}</strong>`:lead;
+  sheet(k,title,`<p>${intro}</p><p>${detail}</p>${familyLink(true)}${primary('close','Begrepen')}`);
+ }
  if(k==='same'&&today&&s.view==='basket'){
    const details=`We bezorgen je boodschappen vandaag tussen ${slotTime(s.chosen).replace(' - ',' en ')} voor ${money(due)}.`;
    sheet(k,'Vandaag bezorgd',`<p>${details}</p>${primary('close','Begrepen')}`);
@@ -580,6 +597,7 @@ function render(position='top'){
 function home(){s={view:'start'};render()}
 function returnBasket(position='end'){s.view='basket';render(position)}
 function back(){
+ if(currentModal==='familyFromFee'){info('fee');return}
  if(currentModal){if(currentModal==='note')review();else closeModal();return}
  if(s.view==='slots')returnBasket();
  else home();
@@ -596,7 +614,13 @@ function act(key){
  case 'family':case 'fee':case 'recycle':case 'same':info(action);break;
  case 'slots':
   if(!calc().ok)break;
-  s.day=firstAvailableDay();s.view='slots';render();break;
+  s.day=firstAvailableDay();s.view='slots';render();
+  if(s.showSlotIntro){
+   s.showSlotIntro=false;
+   info('fee');
+   lastFocus=$('.chip.active');
+  }
+  break;
  case 'day':s.day=id;render();break;
  case 'pick':
   s.chosen={d:s.day,i:id};
