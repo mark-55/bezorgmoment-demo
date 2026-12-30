@@ -106,7 +106,7 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .benefits .familyPerk{margin-inline:-5px;padding-inline:5px;border-radius:14px;color:var(--green);background:var(--mint);font-weight:650;text-wrap:balance}
 @media(max-width:371px){.benefits .familyPerk{font-size:.875rem;letter-spacing:-.03em}}
 @media(max-width:351px){.benefits li{gap:7px}.benefits .familyPerk{letter-spacing:-.045em}}
-@media(max-width:337px){.sheet:has(.benefits){padding-inline:9px}}
+
 .sheetHead h2{flex:1;min-width:0}
 .sheetHead .icon{flex-shrink:0}
 .slotPage{padding-bottom:18px}
@@ -142,9 +142,15 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .sheet[data-sheet="fee"] .sheetHead{min-height:31px;gap:8px}
 .sheet[data-sheet="fee"] .sheetHead h2{font-size:1.25rem;line-height:1.25;letter-spacing:-.016em}
 .sheet[data-sheet="fee"] .sheetHead .icon{width:31px;height:31px}
-.sheet[data-sheet="fee"] p,.sheet .familyPrices{margin:0 0 13px;color:var(--muted);font-size:1rem;line-height:1.4375;letter-spacing:-.016em}
+.sheet[data-sheet="fee"] p{margin:0 0 13px;color:var(--muted);font-size:1rem;line-height:1.4375;letter-spacing:-.016em}
 .sheet[data-sheet="fee"] .family{padding:3px 0;min-height:27px;font-size:.875rem;line-height:1.5;letter-spacing:-.016em;margin-bottom:13px}
 .sheet[data-sheet="fee"] .primary{margin-top:0;min-height:51px}
+.sheet:is([data-sheet="family"],[data-sheet="familyFromFee"]){--inset:var(--pad);padding:0 var(--inset)}
+@media(max-width:337px){.sheet:is([data-sheet="family"],[data-sheet="familyFromFee"]){--inset:9px}}
+.familyOffer{background:white;box-shadow:0 -4px 10px #3a281509;margin:16px calc(-1 * var(--inset)) 0;padding:12px var(--inset) calc(12px + var(--safe))}
+.familyOffer .primary:disabled{min-height:51px;margin:0;cursor:default;opacity:1;transform:none;background:var(--green);color:white;-webkit-text-fill-color:white;letter-spacing:-.012em}
+.familyOffer #familyTerms{margin:8px 0 0;text-align:center;line-height:1.28;font-size:.78125rem;letter-spacing:-.016em;color:#747370;text-wrap:balance}
+.familyOffer #familyTerms span{color:#c7c6c4;font-size:.9em}
 .sheet .center{text-align:center}
 .sheet .card{padding-block:12px;margin:10px 0 16px}
 .sheet .moneyrow{min-height:33px;font-size:1rem}
@@ -550,8 +556,11 @@ function familySheet(){
  const truck='<path transform="translate(5.474 5.474) scale(1.71053)" d="M8.25 17.25C8.25 16.8358 7.91421 16.5 7.5 16.5C7.08579 16.5 6.75 16.8358 6.75 17.25C6.75 17.6642 7.08579 18 7.5 18C7.91421 18 8.25 17.6642 8.25 17.25ZM17.25 17.25C17.25 16.8358 16.9142 16.5 16.5 16.5C16.0858 16.5 15.75 16.8358 15.75 17.25C15.75 17.6642 16.0858 18 16.5 18C16.9142 18 17.25 17.6642 17.25 17.25ZM3.75 13.5V7.5C3.75 6.25736 4.75736 5.25 6 5.25H11.625C12.6043 5.25 13.435 5.87657 13.7441 6.75H15C17.8995 6.75 20.25 9.10051 20.25 12V12.75C20.25 13.5574 19.9296 14.2914 19.4111 14.8301C19.1239 15.1284 18.649 15.1378 18.3506 14.8506C18.0524 14.5633 18.0439 14.0884 18.3311 13.79C18.5913 13.5197 18.75 13.1541 18.75 12.75V12C18.75 9.92893 17.0711 8.25 15 8.25H13.875V15.375C13.875 15.7892 13.5392 16.125 13.125 16.125H10.875C10.4608 16.125 10.125 15.7892 10.125 15.375C10.125 14.9608 10.4608 14.625 10.875 14.625H12.375V7.5C12.375 7.08579 12.0392 6.75 11.625 6.75H6C5.58579 6.75 5.25 7.08579 5.25 7.5V13.5C5.25 13.6907 5.32041 13.8634 5.4375 13.9961C5.7114 14.3067 5.68157 14.7807 5.37109 15.0547C5.06054 15.3286 4.58654 15.2988 4.3125 14.9883C3.96293 14.5921 3.75 14.07 3.75 13.5ZM9.75 17.25C9.75 18.4926 8.74264 19.5 7.5 19.5C6.25736 19.5 5.25 18.4926 5.25 17.25C5.25 16.0074 6.25736 15 7.5 15C8.74264 15 9.75 16.0074 9.75 17.25ZM18.75 17.25C18.75 18.4926 17.7426 19.5 16.5 19.5C15.2574 19.5 14.25 18.4926 14.25 17.25C14.25 16.0074 15.2574 15 16.5 15C17.7426 15 18.75 16.0074 18.75 17.25Z"/>';
  rows.splice(3,0,[delivery,truck,true]);
  const benefits=rows.map(([label,icon,highlight])=>`<li${highlight?' class="familyPerk"':''}><svg aria-hidden="true" width="38" height="38" viewBox="0 0 52 52" fill="currentColor">${icon}</svg><span>${label}</span></li>`).join('');
- const prices='<p class="familyPrices"><strong>7.99</strong> per maand<br>of <strong>71.88</strong> per jaar (5.99 per maand)</p>';
- sheet(currentModal==='fee'?'familyFromFee':'family','De voordelen van Picnic Family',`${prices}<ul class="benefits">${benefits}</ul>${primary('close','Sluiten')}`);
+ const offer=`<footer class="familyOffer">
+   <button type="button" class="primary" disabled aria-describedby="familyTerms">Probeer 1 maand gratis</button>
+   <p id="familyTerms">Daarna vanaf €5.99/maand <span aria-hidden="true">•</span> Altijd opzegbaar</p>
+ </footer>`;
+ sheet(currentModal==='fee'?'familyFromFee':'family','De voordelen van Picnic Family',`<ul class="benefits">${benefits}</ul>${offer}`);
 }
 function info(k){
  const {m,due,today}=calc();
@@ -645,7 +654,7 @@ document.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
  if(s.view==='start'&&!currentModal&&/^[abcABC]$/.test(e.key))fresh(e.key.toUpperCase());
  if(currentModal&&e.key==='Tab'){
-  const all=overlay.querySelectorAll('button,input');
+  const all=overlay.querySelectorAll('button:not(:disabled),input:not(:disabled)');
   if(e.shiftKey&&(document.activeElement===all[0]||document.activeElement===$('.sheet'))){all[all.length-1].focus();e.preventDefault()}
   else if(!e.shiftKey&&document.activeElement===all[all.length-1]){all[0].focus();e.preventDefault()}
  }
