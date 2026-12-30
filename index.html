@@ -63,8 +63,6 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .top .small{font-size:.875rem;color:#756e69}
 .startPage{min-height:100%;display:flex;flex-direction:column;padding:16px 0 calc(16px + var(--safe))}
 .launch{margin-block:auto;text-align:center;padding:24px}
-.launch h1{font-size:1.82rem}
-.launch p{margin:8px auto 28px;color:var(--muted);font-size:.96rem;line-height:1.45;text-wrap:balance}
 .scenarioOptions{display:grid;gap:14px}
 .scenario{min-height:68px;font-size:1.15rem;font-weight:600;-webkit-text-stroke:0}
 @media(hover:hover){.slot:hover,.chip:not(.active):hover,.linebtn:hover,.icon:hover{background:#f9f9f5}.primary:hover{background:#346b1b}}
@@ -82,9 +80,7 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .prodText .name{display:inline;white-space:normal;overflow-wrap:anywhere;font-weight:550;line-height:1.2}
 .prodText .price{font-weight:500;-webkit-text-stroke:.22px currentColor}
 .prodText .small{font-size:.82rem;color:#726b65}
-.qty{display:flex;align-items:center;background:var(--soft);border-radius:13px;flex-shrink:0}
-.qty button{height:38px;width:32px}
-.qty span{min-width:19px;text-align:center;font-size:.9rem;font-weight:600}
+.qty{flex:none;font-size:.94rem;font-weight:600;min-width:2.5rem;text-align:right;font-variant-numeric:tabular-nums}
 .rec{padding:20px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .rec h2,.pay h2{font-size:1.235rem}
 .rail{display:flex;gap:8px;overflow-x:auto;margin:13px calc(-1 * var(--pad)) 0;padding-inline:var(--pad)}
@@ -95,23 +91,27 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .moneyrow .inline{display:inline-flex;gap:5px;align-items:center;text-align:left;min-width:0;line-height:1.25}
 .moneyrow svg{color:#77716d}
 .moneyrow .price{flex:none}
-.moneyrow.pending{gap:12px;padding-block:5px}
-.pending .inline{flex:none}
-.pendingText{min-width:0;text-align:right;line-height:1.28;text-wrap:balance;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
 .total{border-top:1px solid #f0eeec;margin-top:6px;padding:8px 0 2px;font-size:1.05rem;color:#333;font-weight:600;min-height:30px}
-.moneyrow .strike{color:#827b74;text-decoration:line-through;margin-right:5px}
 .barBox{padding:12px 13px 13px;background:#f1f6ec;border-radius:15px;margin-top:14px;display:flex;flex-direction:column;gap:9px;align-items:stretch;color:#335f1f;width:100%}
 .barBox .wrap{gap:6px;font-size:.92rem;line-height:1.3}
 .barBox .wrap span{flex:1}
 .track{height:7px;background:#d6e5cb;border-radius:10px;overflow:hidden}
 .track i{display:block;height:100%;border-radius:inherit;background:#51812a}
 .family{display:flex;width:100%;gap:8px;font-size:.9rem;color:var(--green);padding:13px 2px 5px;justify-content:flex-start;line-height:1.33}
-.family .grow{flex:1}
-.family strong{font-weight:650;color:var(--green)}
+.family .grow{flex:1;text-wrap:balance}
+.familyBadge{display:inline-flex;align-items:center;font-size:.75rem;line-height:1.25;vertical-align:1px;color:var(--green);font-weight:650;border:1px solid currentColor;border-radius:4px;padding:1px 3px;background:white;white-space:nowrap;letter-spacing:-.02em}
+.benefits{list-style:none;padding:0;margin:13px 0 0}
+.benefits li{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:.94rem;line-height:1.3}
+.benefits svg{flex-shrink:0;color:#3f7326;background:#fcfaf9;box-shadow:inset 0 0 0 1px #3333330a;border-radius:10px}
+.benefits .familyPerk{margin-inline:-5px;padding-inline:5px;border-radius:14px;color:var(--green);background:var(--mint);font-weight:650;text-wrap:balance}
+@media(max-width:371px){.benefits .familyPerk{font-size:.875rem;letter-spacing:-.03em}}
+@media(max-width:351px){.benefits li{gap:7px}.benefits .familyPerk{letter-spacing:-.045em}}
+@media(max-width:337px){.sheet:has(.benefits){padding-inline:9px}}
+.sheetHead h2{flex:1;min-width:0}
+.sheetHead .icon{flex-shrink:0}
 .slotPage{padding-bottom:18px}
 .slotHead{padding:3px var(--pad) 19px}
 .slotHead h1{margin-top:5px}
-.slotHead p{color:var(--muted);margin:5px 0 0;font-size:1rem}
 .days{display:flex;gap:7px;padding:0 var(--pad) 7px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad)}
 .chip{display:flex;flex-direction:column;background:#fff;gap:1px;font-size:.88rem;line-height:1.2;border:1px solid #e0dfdd;border-radius:16px;height:58px;min-width:64px;flex:none;scroll-snap-align:start}
 .chip b{font-size:.95rem;font-weight:600}
@@ -127,7 +127,6 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .tip{display:flex;align-items:center;justify-content:flex-start;gap:10px;border-radius:15px;padding:13px 14px;margin:14px 0;background:#f7f5f2;width:100%;font-size:.91rem;line-height:1.4}
 .tip .grow{flex:1}
 .same{background:#fff6e0;color:#563c14}
-.slotDetails{margin-top:22px;font-size:.9rem;color:var(--muted);line-height:1.45}
 #overlay:empty{display:none}
 #overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-end;background:#100d0b60;animation:fade .16s ease-out}
 .sheet{max-height:93%;overflow-y:auto;overscroll-behavior:contain;width:100%;padding:0 17px calc(18px + var(--safe));border-radius:25px 25px 0 0;background:white;animation:rise .2s ease-out;position:relative;outline:0}
@@ -149,19 +148,13 @@ body{background:radial-gradient(ellipse at 50% 34%,#fdfdfa,#eeefec 72%)}
 .checkPrice{display:inline-block;background:#ffffff26;position:absolute;right:8px;padding:7px 8px;border-radius:9px;font-size:.92rem}
 .payIcon{height:38px;width:50px;border-radius:9px;color:white;background:#f3881b;display:grid;place-items:center;font-weight:700;letter-spacing:-.04em}
 input{display:block;border:1px solid #dcd7d4;background:#faf9f7;width:100%;min-height:48px;border-radius:13px;outline:none;padding:11px}
-.detail{width:100%;height:174px;border-radius:18px}
-.detail img{object-fit:contain;width:100%;height:100%;padding:4px}
-.detailInfo{margin:15px 0 0}
-.detailInfo .price{font-size:1.18rem;font-weight:650}
 .done{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:12px;padding:25px;text-align:center}
 .done .circle{background:var(--mint);width:74px;height:74px;margin:0 auto 10px;color:var(--green)}
 .done p{color:var(--muted);margin:0 0 20px}
-#notice{position:absolute;bottom:calc(100px + var(--safe));z-index:12;max-width:90%;width:max-content;left:50%;transform:translateX(-50%);border-radius:15px;background:#343330;color:#fff;box-shadow:0 4px 24px #1513101e;padding:12px 16px;text-align:center;font-size:.9rem;pointer-events:none;animation:fade .16s ease-out}
-#notice:empty{display:none}
 @keyframes rise{from{transform:translateY(25%);opacity:.2}}
 @keyframes fade{from{opacity:0}}
 @media(max-height:760px){.launch{padding:18px 20px}.scenario{min-height:60px}.nav{padding-top:4px;padding-bottom:calc(4px + var(--safe))}.top{min-height:51px}.dock{padding-block:7px}}
-@media(max-width:365px){:root{--pad:12px}.moneyrow{font-size:.84rem}.nav button{font-size:.69rem}.product .tile{width:70px;height:70px}.product{gap:9px}.slot .time{font-size:.96rem}.slot{padding-inline:12px}.slot .price{font-size:.89rem}.sheet .moneyrow{font-size:.92rem}.price .strike{display:none}.checkPrice{font-size:.8rem}.launch{padding-inline:18px}.slotHead h1{font-size:6.65vw}}
+@media(max-width:365px){:root{--pad:12px}.moneyrow{font-size:.84rem}.nav button{font-size:.69rem}.product .tile{width:70px;height:70px}.product{gap:9px}.slot .time{font-size:.96rem}.slot{padding-inline:12px}.slot .price{font-size:.89rem}.sheet .moneyrow{font-size:.92rem}.checkPrice{font-size:.8rem}.launch{padding-inline:18px}.slotHead h1{font-size:6.65vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .fallback{animation:fade .15s 1.2s backwards}
@@ -267,7 +260,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <div class="phone" id="phone">
 <div class="status" aria-hidden="true"><span>09:41</span><svg width="73" height="14" viewBox="0 0 73 14" fill="currentColor"><rect x="1" y="8" width="3" height="5" rx="1"/><rect x="5.6" y="6" width="3" height="7" rx="1"/><rect x="10.2" y="3.5" width="3" height="9.5" rx="1"/><rect x="14.8" y="1" width="3" height="12" rx="1"/><path d="M24 4a12 12 0 0 1 17 0l-2 2a9.3 9.3 0 0 0-13 0zm3.3 3.2a7.4 7.4 0 0 1 10.4 0l-1.9 2a4.7 4.7 0 0 0-6.6 0zm3.3 3.3a2.8 2.8 0 0 1 3.8 0l-1.9 2.2z"/><rect x="47" y="1.5" width="22" height="11" rx="3.5" opacity=".5" stroke="currentColor" fill="none"/><rect x="48.6" y="3" width="18.8" height="8" rx="2"/><rect x="70" y="5" width="1.7" height="4" rx=".8"/></svg></div>
-<main id="app"><div class="done fallback"><h2>Het mandje wordt geladen…</h2><a class="green" href="">Opnieuw laden</a></div></main><div id="overlay"></div><div id="notice" role="status"></div><div class="indicator" aria-hidden="true"></div>
+<main id="app"><div class="done fallback"><h2>Het mandje wordt geladen…</h2><a class="green" href="">Opnieuw laden</a></div></main><div id="overlay"></div><div class="indicator" aria-hidden="true"></div>
 </div>
 <script>
 (function picnicCheckout(){
@@ -283,13 +276,11 @@ heart:'<path d="M12 21S2 14.3 2 7.8C2 4.6 4.5 2.6 7.2 2.6c2.4 0 3.8 1.3 4.8 3.2 
 pot:'<path d="M1 10h22M3 10l.4 8.5a3 3 0 0 0 3 3h11.2a3 3 0 0 0 3-3L21 10M3 6s.9-2.5 3.8-2.5h10.4C20 3.5 21 6 21 6M12 3.5v-2"/>',
 search:'<circle cx="10.5" cy="10.5" r="8.1"/><path d="m16.5 16.5 5 5"/>',
 truck:'<path d="M2 15V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12h-3.5M14 6h1.7c4 0 6.3 3.2 6.3 7v2"/><circle cx="6" cy="19" r="2.15"/><circle cx="18.9" cy="19" r="2.15"/>',
-minus:'<path d="M5 12h14"/>',plus:'<path d="M5 12h14M12 5v14"/>',
 close:'<path d="M6 6l12 12M6 18 18 6"/>',
 info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4"/>',
 check:'<path d="m4 12 5 5L20 6"/>',
 leaf:'<path fill="currentColor" stroke="none" d="M4.6 16C.2 2.2 13.3 7 20.7 1.7c2.6 11.6-1 19.6-13.1 16.8 2.7-4.1 7-4.5 9.6-10C14 12 8.8 12 4.6 16ZM3 22c.7-5 4-6.7 8-8.6-4 3.7-5.8 6.2-5.8 8.6z"/>',
 bolt:'<path stroke="none" fill="currentColor" d="M14.4 1 3.9 13c-.7 1-.2 1.7.7 1.7h6l-1.4 7.1c-.2 1.2.6 1.7 1.5.7L21 10.1c.7-1 .3-1.7-.7-1.7h-6L16 1.7c.2-1.1-.8-1.6-1.6-.7Z"/>',
-family:'<circle cx="9.5" cy="8" r="4.2"/><path d="M2.5 20a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 2c2.4 1.1 3.5 3.5 3.5 6"/>',
 bag:'<path d="m4 7-1 12c-.1 1.4.8 2.4 2 2.4h14c1.2 0 2.1-1 2-2.4L20 7zM8 9V6a4 4 0 0 1 8 0v3"/>',
 pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
 clock:'<circle cx="12" cy="12" r="9.4"/><path d="M12 6v6H6"/>',
@@ -305,10 +296,23 @@ const cost=c=>c?money(c):'Gratis';
 const esc=t=>String(t).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const bagDeposit=50,recycling=45;
 const models={
- A:{min:4500,limit:7500,fee:295,label:'Bezorgkosten',why:'Een kleinere bestelling bezorgen kost ons per rit ongeveer evenveel als een grote.',rule:'vervallen de standaard bezorgkosten.'},
- B:{min:3000,limit:6000,fee:395,label:'Toeslag klein mandje',why:'Je kunt ook een klein mandje laten bezorgen. Voor het verzamelen en bezorgen van een kleine bestelling betaal je een toeslag.',rule:'vervalt de toeslag.'},
- C:{min:4500,limit:0,fee:0,label:'Bezorgkosten',why:'De bezorgkosten hangen af van de drukte. Je ziet bij elk bezorgmoment wat je betaalt.',rule:'Op sommige dagen zijn er geen gratis bezorgmomenten beschikbaar.'}
+ A:{min:4500,limit:7500,fee:295,label:'Bezorging'},
+ B:{min:3000,limit:6000,fee:395,label:'Toeslag klein mandje'},
+ C:{min:4500,limit:0,fee:0,label:'Bezorging'}
 };
+function feeExplanation(model){
+ const {limit,fee}=models[model];
+ if(model==='C')return [
+   'De prijs voor bezorging hangt af van de drukte in jouw buurt.',
+   'Door onze wagentjes optimaal te benutten kunnen we ook gratis bezorgen.'
+ ];
+ const free=`Vanaf ${limit/100} is bezorging altijd gratis.`;
+ if(model==='B')return [
+   'Omdat een kleine bestelling bezorgen relatief duur is, betaal je een toeslag.',
+   free
+ ];
+ return [`Onder ${limit/100} betaal je ${money(fee)} voor bezorging.`,free];
+}
 const products=[
  ['Toiletpapier 4-laags','Picnic','9 rollen',445,'edeae6'],
  ['Krokante muesli','Picnic','500 gram',349,'f2e9dc'],
@@ -343,7 +347,6 @@ const original=[[13,2],[14,1],[15,1],[16,1],[17,1],[18,2],[19,1],[20,1],[21,2],[
 const suggestions=[2,4,5,8,9,10,11,12,1,3,13,6];
 // All scenarios use same-day prices. Only C uses later slot prices. All amounts in cents.
 const sameDayFees={oneHour:495,twoHours:395};
-const sameDayDetails=`Je betaalt ${money(sameDayFees.oneHour)} voor een tijdvak van 1 uur en ${money(sameDayFees.twoHours)} voor een tijdvak van 2 uur.`;
 const windowsByDay=[
  [
    {time:'20:00 - 21:00', price:sameDayFees.oneHour},
@@ -397,10 +400,10 @@ function slotPrice(d,i){
  return d===0||s.model==='C'?slotPlan[d].slots[i].price:0;
 }
 const slotDue=(d,i)=>s.member&&d!==0?0:slotPrice(d,i);
-let s={view:'start'},currentModal='',lastFocus,toastTimer;
+let s={view:'start'},currentModal='',lastFocus;
 function fresh(model){
  slotPlan=deliveryDays();
- s={model,view:'basket',q:new Map(original),member:false,day:firstAvailableDay(),chosen:null,favorites:new Set([13,1,3,18,0,22,6]),note:''};
+ s={model,view:'basket',q:new Map(original),member:false,day:firstAvailableDay(),chosen:null,note:''};
  render('end');
 }
 function calc(){
@@ -408,16 +411,19 @@ function calc(){
  let subtotal=0,count=0;
  s.q.forEach((v,k)=>{subtotal+=products[k][3]*v;count+=v});
  const ok=subtotal>=m.min, bySlot=s.model==='C', today=s.chosen?.d===0;
- const fee=!ok?0:bySlot?s.chosen&&!today?slotPrice(s.chosen.d,s.chosen.i):0:subtotal<m.limit?m.fee:0;
- const due=s.member?0:fee,same=ok&&today?slotPrice(0,s.chosen.i):0,bags=count?bagDeposit+recycling:0;
+ // The chosen window determines which delivery rule applies. A highlighted
+ // day in the selector never changes the basket until a window is picked.
  const pending=bySlot&&!s.chosen&&ok;
- return {m,subtotal,count,ok,bySlot,today,fee,due,same,bags,pending,total:subtotal+due+same+bags};
+ let due=0;
+ if(ok && today)due=slotPrice(0,s.chosen.i);
+ else if(ok && !pending && !s.member)due=bySlot?slotPrice(s.chosen.d,s.chosen.i):subtotal<m.limit?m.fee:0;
+ const bags=count?bagDeposit+recycling:0;
+ return {m,subtotal,count,ok,bySlot,today,due,bags,pending,total:subtotal+due+bags};
 }
 function launcher(){
- const options=['A','B','C'].map(k=>btn('start:'+k,'Scenario '+k,'primary scenario')).join('');
+ const options=['A','B','C'].map(k=>btn('start:'+k,k,'primary scenario')).join('');
  return `<div class="scroll"><div class="startPage">
- <div class="launch"><h1>Kies een scenario</h1><p>Dit is een test. Je plaatst geen echte bestelling.</p>
- <div class="scenarioOptions">${options}</div></div></div></div>`;
+ <div class="launch scenarioOptions" role="group" aria-label="Scenario’s">${options}</div></div></div>`;
 }
 function screenHeader(title,sub='',isBasket=false){
  const center=`<b>${title}${isBasket&&s.chosen?ic('down',15):''}</b>${sub?`<span class="small">${sub}</span>`:''}`;
@@ -432,54 +438,50 @@ function nav(){
  const basket=btn('return',`${ic('truck',25)}${badge}<span>${title}</span>`,'active',title,'aria-current="true"');
  return `<nav class="nav" aria-label="Hoofdnavigatie">${inactive}${basket}</nav>`;
 }
-function photo(id,cls='tile',extra=''){
+function photo(id){
  const p=products[id];
- return `<span class="${cls}" style="background:#${p[4]}"><img src="${productPhotos[id]}" alt="${p[0]}" draggable="false">${extra}</span>`;
-}
-function qty(id){
- const p=products[id],n=s.q.get(id)||0;
- return `<div class="qty">${btn('less:'+id,ic('minus',18),'','Eén minder van '+p[0])}<span>${n}</span>${btn('more:'+id,ic('plus',18),'','Eén meer van '+p[0])}</div>`;
+ return `<span class="tile" style="background:#${p[4]}"><img src="${productPhotos[id]}" alt="${p[0]}" draggable="false"></span>`;
 }
 function product(id){
- const [name,brand,size,price]=products[id];
- return `<div class="product">${btn('item:'+id,photo(id))}${btn('item:'+id,`<span class="name">${name}</span><span class="price">${money(price*(s.q.get(id)||1))}</span><span class="small">${brand}<br>${size}</span>`,'prodText column')}${qty(id)}</div>`;
+ const [name,brand,size,price]=products[id], quantity=s.q.get(id);
+ return `<div class="product">${photo(id)}<div class="prodText column"><span class="name">${name}</span><span class="price">${money(price*quantity)}</span><span class="small">${brand}<br>${size}</span></div><span class="qty">${quantity}×</span></div>`;
 }
 function row(name,value,a='',total=false){
  const html=`<span class="inline">${name}${a?ic('info',16):''}</span><span class="price">${value}</span>`;
  const cls='moneyrow'+(total?' total':'');
  return a?btn(a,html,cls):`<div class="${cls}">${html}</div>`;
 }
+const familyBadge='<span class="familyBadge">Family</span>';
 function familyLink(){
- return btn('family',`${ic('family',19)}<span class="grow">${s.member?'<strong>Picnic Family</strong> is actief':`${s.chosen?.d===0 || (s.model!=='C' && calc().due===0)?'Bekijk de voordelen van':s.model==='B'?'Geen toeslag voor je kleine mandje met':'Geen bezorgkosten met'} <strong>Family</strong>`}</span>${ic('next',16)}`,'family');
+ const {today,due,bySlot}=calc();
+ const inSlots=s.view==='slots';
+ if(s.member || (inSlots ? (!bySlot||s.day===0) : (today||!due)))return '';
+ const message=s.model==='B'?'Kleine mandjes altijd gratis bezorgd met':'Altijd gratis bezorging met';
+ return btn('family',`<span class="grow">${message} ${familyBadge}</span>${ic('next',16)}`,'family');
 }
 function progress(){
  const {m,subtotal,ok,bySlot,due,today}=calc();
- if(ok&&(bySlot||s.member))return '';
+ if(today || (ok && (bySlot||s.member)))return '';
  const goal=ok?m.limit:m.min,left=Math.max(0,goal-subtotal);
- const wording=!ok?`Nog <b>${money(left)}</b> om te bestellen`:!due?(s.model==='B'?'Geen toeslag voor je mandje':today?'De standaard bezorgkosten vervallen':'Je bezorging is gratis'):s.model==='B'?`Nog <b>${money(left)}</b> en de toeslag vervalt`:today?`Nog <b>${money(left)}</b> en je bespaart ${money(due)}`:`Nog <b>${money(left)}</b> voor gratis bezorging`;
+ let wording;
+ if(!ok)wording=`Nog <b>${money(left)}</b> om te bestellen`;
+ else if(s.model==='B')wording=due?`Nog <b>${money(left)}</b> en de toeslag vervalt`:'Geen toeslag voor je mandje';
+ else wording=due?`Nog <b>${money(left)}</b> voor gratis bezorging`:'Je bezorging is gratis';
  return `<div class="barBox"><span class="wrap">${ic(left?(ok?'truck':'bag'):'check',20)}<span>${wording}</span></span><span class="track"><i style="width:${Math.min(100,subtotal/goal*100)}%"></i></span></div>`;
 }
 function summary(receipt=false){
- const {m,subtotal,ok,fee,due,bySlot,today,same,pending,total,bags}=calc();
+ const {m,subtotal,ok,due,today,pending,total,bags}=calc();
  let ans=row('Boodschappen',money(subtotal));
  if(bags)ans+=receipt?row('Statiegeld tasjes',money(bagDeposit))+row('Recyclingbijdrage tasjes',money(recycling)):row('Statiegeld &amp; recyclingbijdrage',money(bags),'recycle');
- if(ok){
-   if(pending){
-     ans+=btn('fee',`<span class="inline">Bezorgkosten${ic('info',16)}</span><span class="pendingText">Afhankelijk van je bezorgmoment</span>`,'moneyrow pending');
-   }else if(!(bySlot&&today)){
-     const feePrice=s.member&&fee?`<span class="strike">${money(fee)}</span><span class="green">Gratis</span>`:cost(due);
-     ans+=row(m.label,feePrice,receipt?'':'fee');
-   }
-   if(today)ans+=row('Vandaag bezorgd',cost(same),receipt?'':'same');
- }
- ans+=row(pending?'Totaal excl. bezorging':'Totaal',money(total),'',true);
+ if(ok&&!pending)ans+=row(today?'Vandaag bezorgd':m.label,cost(due),receipt?'':today?'same':'fee');
+ ans+=row(pending?'Subtotaal':'Totaal',money(total),'',true);
  return `<div class="card">${ans}</div>`;
 }
 function basket(){
  const {count,ok,subtotal}=calc(),c=s.chosen;
  const head=c?screenHeader(slotPlan[c.d].name,slotPlan[c.d].date+' · '+slotTime(c),true):screenHeader('Mijn mandje','',true);
- const action=!ok?'fill':!c?'slots':'review',label=!ok?'Vul je mandje aan':!c?'Kies je bezorgmoment':'Naar de kassa';
- const rec=`<div class="rec"><h2>Niets vergeten?</h2><div class="rail">${suggestions.map(i=>btn('item:'+i,photo(i))).join('')}</div></div>`;
+ const action=c?'review':'slots',label=c?'Naar de kassa':'Kies je bezorgmoment';
+ const rec=`<div class="rec"><h2>Niets vergeten?</h2><div class="rail">${suggestions.map(photo).join('')}</div></div>`;
  return head+`<div class="scroll pad" id="basket"><div class="listHead wrap"><h2>${count} ${count===1?'product':'producten'}</h2><b>${money(subtotal)}</b></div>
  <div>${[...s.q.keys()].map(product).join('')}</div>${rec}<div class="pay"><h2>Betalingsoverzicht</h2>${progress()}${summary()}${ok?familyLink():''}</div></div><div class="dock" id="action">${primary(action,label)}</div>`+nav();
 }
@@ -493,18 +495,15 @@ function slotRow(i){
  return btn('pick:'+i,`<span class="time">${slot.time.replace(' - ',' <i>-</i> ')}</span><span class="flex">${price}${badge}</span>`,'slot'+(selected?' checked':''),'',`aria-pressed="${selected}"`);
 }
 function slots(){
- const {bySlot,due}=calc();
- const sub=s.member?'Je hebt meer keuze dankzij <strong class="green">Family</strong>':bySlot?'De bezorgkosten verschillen per moment.':'';
+ const {bySlot}=calc();
  const chips=slotPlan.map(({name,date,slots},d)=>btn('day:'+d,`<b>${dayName(d)}</b><span>${d<2?name.slice(0,2)+' ':''}${date}</span>`,'chip'+(d===s.day?' active':''),'',`aria-pressed="${d===s.day}" ${slots.length?'':'disabled'} style="flex:1 0 auto;padding-inline:6px"`)).join('');
  const today=s.day===0, windows=slotPlan[s.day].slots;
  const group=nudge=>windows.map((slot,i)=>!!slot.nudge===nudge?slotRow(i):'').join('');
- let body=today?`${btn('same',`${ic('bolt',21)}<span class="grow">Nieuw! Laat je boodschappen vandaag nog bezorgen.</span>${ic('info',17)}`,'tip same')}
- <div class="wrap slotH"><span>Vandaag bezorgd</span><span class="small">Bestel voor 12:00</span></div>${group(false)}
- <p class="slotDetails">${!bySlot&&due?`De kosten voor vandaag komen boven op de ${money(due)} ${s.model==='B'?'voor je kleine mandje':'bezorgkosten'}. `:''}Ook met Family betaal je voor bezorging op dezelfde dag.</p>
- ${btn('day:1','Bekijk morgen','secondary')}`:
+ const body=today?`<div class="tip same">${ic('bolt',21)}<span class="grow"><b>Nieuw:</b> nu besteld, vanavond in huis</span></div>
+ <div class="wrap slotH"><span>Vandaag bezorgd</span><span class="small">Bestel vóór 12:00</span></div>${group(false)}`:
  `<h2 class="slotH eco">Groenste keuze voor jouw buurt</h2>${group(true)}
  <h2 class="slotH">Of kies een ander moment</h2>${group(false)}`;
- return screenHeader('')+`<div class="scroll slotPage"><div class="slotHead"><h1>Kies je bezorgmoment</h1>${sub?`<p>${sub}</p>`:''}</div>
+ return screenHeader('')+`<div class="scroll slotPage"><div class="slotHead"><h1>Kies je bezorgmoment</h1></div>
  <div class="days" aria-label="Bezorgdag">${chips}</div><div class="pad">${body}${!today&&bySlot?familyLink():''}</div></div>`+nav();
 }
 function done(){
@@ -523,37 +522,36 @@ function sheet(id,title,content){
  <div class="wrap sheetHead"><h2 id="modalHeading">${title}</h2>${iconBtn('close','close','Sluiten',19)}</div>${content}</div>`;
  $('.sheet').focus({preventScroll:true});
 }
-function notice(txt){
- clearTimeout(toastTimer);
- $('#notice').textContent=txt;
- toastTimer=setTimeout(()=>{$('#notice').textContent=''},1700);
-}
 function choice(action,icon,title,sub='',end=true){
  const body=`${ic(icon,22)}<span class="column"><span>${title}</span>${sub?`<span class="small">${sub}</span>`:''}</span>${end?ic('next',18):''}`;
  return action?btn(action,body,'linebtn'):`<div class="linebtn">${body}</div>`;
 }
+const familyBenefits=[
+  ['10% korting op groente &amp; fruit', '<path transform="matrix(1 0 0 1 27.6997 14.1163)" fill-rule="nonzero" d="M11.2589 14.9437 C10.1923 13.3438 9.39229 11.566 8.97749 9.69944 C8.32566 6.79582 6.90348 4.45516 4.59245 4.15887 C4.77022 2.32189 6.13314 0.988601 5.985 0.603428 C5.80722 0.158997 5.51094 0.247884 4.50356 0.010854 C3.67396 -0.196547 3.4073 2.61818 3.58507 4.1885 C1.92586 4.42553 0.740717 5.72919 0 7.53654 C0.622202 7.89209 1.21478 8.39577 1.71846 8.98835 C5.36279 13.2253 2.96287 21.4028 0.503688 24.2768 C0.474059 24.3064 0.444431 24.336 0.414802 24.3656 C0.592574 24.3953 0.770347 24.3953 0.977748 24.3953 C1.77772 24.3953 2.51844 24.2175 3.1999 23.8916 C3.79247 23.6249 4.4443 23.6249 5.03688 23.8916 C5.71834 24.2175 6.45905 24.3953 7.25903 24.3953 C10.1626 24.3953 12.5033 22.0546 12.5033 19.151 C12.5329 17.8177 12.0589 16.1881 11.2589 14.9437 Z"/><path transform="matrix(1 0 0 1 12.1001 17.7502)" fill-rule="nonzero" d="M16.1092 6.42386 C13.7389 3.69802 10.5983 4.85354 9.35388 5.50538 C9.76868 3.31285 10.9835 1.77216 11.6649 1.06107 C11.9908 0.705527 11.8131 0.112952 11.339 0.0240664 L11.2797 0.0240664 C10.5094 -0.0944484 9.73905 0.231467 9.29462 0.85367 C8.3465 2.21659 8.19836 4.17208 8.19836 5.47575 C6.92432 4.82391 3.81331 3.69802 1.47264 6.42386 C-1.54948 9.92005 0.702296 17.2383 2.68742 19.579 C4.22811 21.3864 7.27987 20.6753 8.37613 20.3197 C8.64279 20.2308 8.90944 20.2308 9.1761 20.3197 C10.2724 20.6456 13.3241 21.3864 14.8648 19.579 C16.8796 17.2383 19.1017 9.92005 16.1092 6.42386 Z"/><path transform="matrix(1 0 0 1 15.7629 17.5191)" fill-rule="nonzero" d="M2.9925 4.2824 C3.37767 4.37129 3.73321 4.075 3.73321 3.68983 C3.70359 3.038 3.55544 2.03062 2.93324 1.28991 C2.31104 0.519561 1.39255 0.164016 0.740717 0.0158726 C0.355544 -0.0730135 0 0.223273 0 0.608446 C0.0296287 1.26028 0.177772 2.26765 0.799975 3.00837 C1.42218 3.74909 2.34067 4.10463 2.9925 4.2824 Z"/>'],
+  ['10% korting op Versmarkt', '<path transform="matrix(0.4153 -0.9097 -0.9097 -0.4153 17.2161 18.3475)" fill-rule="nonzero" d="M2.59132 0.00139808 C3.35822 -0.0208109 4.05801 0.222752 4.60879 0.648361 C4.95014 0.912137 4.94957 1.41482 4.61687 1.68943 C4.04493 2.16149 3.32445 2.45579 2.54453 2.47857 C1.77665 2.50089 1.07561 2.25685 0.524252 1.83036 C0.183196 1.56654 0.183893 1.06412 0.5166 0.789851 C1.08919 0.317824 1.81099 0.0240857 2.59132 0.00139808 Z"/><path transform="matrix(0.5673 -0.8235 0.8235 0.5673 15.0144 37.7836)" fill-rule="nonzero" d="M0.0903279 0.978565 C0.00403123 0.458574 0.456263 0.0412013 0.965198 0.178398 C1.57393 0.342498 2.36943 0.6527 3.05231 1.23357 C4.37175 2.35606 4.65082 3.53066 4.65082 3.53066 C4.65082 3.53066 4.92981 2.35608 6.24934 1.23357 C6.93193 0.652938 7.72711 0.343531 8.33577 0.180099 C8.84501 0.0433633 9.29742 0.461584 9.21083 0.981703 C8.78139 3.56109 6.90501 5.50319 4.65082 5.50383 C2.39548 5.50351 0.518692 3.55972 0.0903279 0.978565 Z"/><path transform="matrix(0.9072 -0.4206 0.4206 0.9072 10.2087 30.885)" fill-rule="nonzero" d="M0.0763336 0.786986 C0.00401784 0.368249 0.365879 0.0292126 0.781269 0.118772 C1.39111 0.250254 2.25145 0.52187 2.98037 1.0755 C4.26872 2.05416 4.54121 3.07824 4.54121 3.07824 C4.54121 3.07824 4.81362 2.05418 6.10205 1.0755 C6.83072 0.522055 7.69078 0.251248 8.30061 0.120384 C8.71624 0.0311956 9.07823 0.370872 9.00565 0.789718 C8.61025 3.07147 6.76381 4.79802 4.54121 4.79858 C2.31748 4.7983 0.470657 3.07027 0.0763336 0.786986 Z"/><path transform="matrix(0.9801 0.1987 -0.1987 0.9801 12.0593 16.9555)" fill-rule="nonzero" d="M0.0527713 0.702073 C0.00332577 0.328217 0.326949 0.0318104 0.691018 0.130132 C1.18661 0.263972 1.86389 0.530643 2.44068 1.0558 C3.49572 2.01653 3.71887 3.02186 3.71887 3.02186 C3.71887 3.02186 3.94196 2.01655 4.99707 1.0558 C5.57365 0.530836 6.25067 0.264913 6.74624 0.131666 C7.11053 0.0337159 7.43429 0.330738 7.38466 0.70469 C7.08272 2.97952 5.55806 4.71012 3.71887 4.71068 C1.87878 4.7104 0.35383 2.97837 0.0527713 0.702073 Z"/><path transform="matrix(0.998 0.0639 -0.0639 0.998 10.5088 22.8372)" fill-rule="nonzero" d="M0.065745 0.776694 C0.00341348 0.363552 0.361793 0.0337568 0.76513 0.1428 C1.27345 0.280227 1.94954 0.545514 2.52803 1.05237 C3.62084 2.00998 3.85197 3.01204 3.85197 3.01204 C3.85197 3.01204 4.08304 2.01 5.17592 1.05237 C5.75418 0.545712 6.43 0.28113 6.93828 0.144282 C7.34186 0.0356235 7.70039 0.3661 7.63783 0.779345 C7.30035 3.00875 5.73538 4.69483 3.85197 4.69538 C1.96762 4.6951 0.402325 3.00759 0.065745 0.776694 Z"/><path transform="matrix(-0.4153 -0.9097 0.9097 -0.4153 34.782 18.3475)" fill-rule="nonzero" d="M2.59132 0.00139808 C3.35822 -0.0208109 4.05801 0.222752 4.60879 0.648361 C4.95014 0.912137 4.94957 1.41482 4.61687 1.68943 C4.04493 2.16149 3.32445 2.45579 2.54453 2.47857 C1.77665 2.50089 1.07561 2.25685 0.524252 1.83036 C0.183196 1.56654 0.183893 1.06412 0.5166 0.789851 C1.08919 0.317824 1.81099 0.0240857 2.59132 0.00139808 Z"/><path transform="matrix(-0.5673 -0.8235 -0.8235 0.5673 36.9834 37.7836)" fill-rule="nonzero" d="M0.0903279 0.978565 C0.00403123 0.458574 0.456263 0.0412013 0.965198 0.178398 C1.57393 0.342498 2.36943 0.6527 3.05231 1.23357 C4.37175 2.35606 4.65082 3.53066 4.65082 3.53066 C4.65082 3.53066 4.92981 2.35608 6.24934 1.23357 C6.93193 0.652938 7.72711 0.343531 8.33577 0.180099 C8.84501 0.0433633 9.29742 0.461584 9.21083 0.981703 C8.78139 3.56109 6.90501 5.50319 4.65082 5.50383 C2.39548 5.50351 0.518692 3.55972 0.0903279 0.978565 Z"/><path transform="matrix(-0.9072 -0.4206 -0.4206 0.9072 41.7893 30.885)" fill-rule="nonzero" d="M0.0763336 0.786986 C0.00401784 0.368249 0.365879 0.0292126 0.781269 0.118772 C1.39111 0.250254 2.25145 0.52187 2.98037 1.0755 C4.26872 2.05416 4.54121 3.07824 4.54121 3.07824 C4.54121 3.07824 4.81362 2.05418 6.10205 1.0755 C6.83072 0.522055 7.69078 0.251248 8.30061 0.120384 C8.71624 0.0311956 9.07823 0.370872 9.00565 0.789718 C8.61025 3.07147 6.76381 4.79802 4.54121 4.79858 C2.31748 4.7983 0.470657 3.07027 0.0763336 0.786986 Z"/><path transform="matrix(-0.9801 0.1987 0.1987 0.9801 39.9399 16.9555)" fill-rule="nonzero" d="M0.0527713 0.702073 C0.00332577 0.328217 0.326949 0.0318104 0.691018 0.130132 C1.18661 0.263972 1.86389 0.530643 2.44068 1.0558 C3.49572 2.01653 3.71887 3.02186 3.71887 3.02186 C3.71887 3.02186 3.94196 2.01655 4.99707 1.0558 C5.57365 0.530836 6.25067 0.264913 6.74624 0.131666 C7.11053 0.0337159 7.43429 0.330738 7.38466 0.70469 C7.08272 2.97952 5.55806 4.71012 3.71887 4.71068 C1.87878 4.7104 0.35383 2.97837 0.0527713 0.702073 Z"/><path transform="matrix(-0.998 0.0639 0.0639 0.998 41.4902 22.8372)" fill-rule="nonzero" d="M0.065745 0.776694 C0.00341348 0.363552 0.361793 0.0337568 0.76513 0.1428 C1.27345 0.280227 1.94954 0.545514 2.52803 1.05237 C3.62084 2.00998 3.85197 3.01204 3.85197 3.01204 C3.85197 3.01204 4.08304 2.01 5.17592 1.05237 C5.75418 0.545712 6.43 0.28113 6.93828 0.144282 C7.34186 0.0356235 7.70039 0.3661 7.63783 0.779345 C7.30035 3.00875 5.73538 4.69483 3.85197 4.69538 C1.96762 4.6951 0.402325 3.00759 0.065745 0.776694 Z"/>'],
+  ['2x zoveel keuzekorting', '<path transform="matrix(0.804 0.5946 -0.5946 0.804 28.9807 6.5446)" fill-rule="evenodd" d="M13.4335 8.82187 C12.2373 10.2148 10.4902 11.0175 8.65661 11.0175 C8.22378 11.0175 7.86964 10.6634 7.86964 10.2305 C7.86964 9.7977 8.22378 9.44357 8.65661 9.44357 C10.4273 9.44357 12.0484 8.45199 12.859 6.87807 L12.2216 6.29571 C11.6392 5.78419 10.8916 5.50088 10.1125 5.50875 L8.77465 5.50875 C7.99556 5.50875 7.24794 5.78419 6.66559 6.29571 L0.786964 11.5369 C0.283307 11.9855 0 12.6229 0 13.2997 L0 29.1177 C0 30.424 1.05453 31.4786 2.36089 31.4786 L16.5263 31.4786 C17.8326 31.4786 18.8871 30.424 18.8871 29.1177 L18.8871 13.2997 C18.8871 12.6229 18.6038 11.9855 18.1002 11.5369 L15.1727 8.92417 C16.6207 5.76845 15.2435 2.03037 12.0799 0.574484 C11.2536 0.196741 10.3565 0 9.44357 0 C5.96519 0 3.14786 2.81733 3.14786 6.29571 C3.14786 6.72854 3.50199 7.08268 3.93482 7.08268 C4.36765 7.08268 4.72179 6.72854 4.72179 6.29571 C4.72179 3.69086 6.83872 1.57393 9.44357 1.57393 C12.0484 1.57393 14.1654 3.69086 14.1654 6.29571 C14.1654 7.19285 13.9135 8.06638 13.4335 8.82187 Z M12.5914 21.248 C11.2851 21.248 10.2305 22.3026 10.2305 23.6089 C10.2305 24.9153 11.2851 25.9698 12.5914 25.9698 C13.8978 25.9698 14.9523 24.9153 14.9523 23.6089 C14.9523 22.3026 13.8978 21.248 12.5914 21.248 Z M13.6066 15.1805 L4.16304 24.6241 C3.85613 24.931 3.85613 25.4347 4.16304 25.7416 C4.46996 26.0485 4.97362 26.0485 5.28053 25.7416 L14.7241 16.298 C15.031 15.9911 15.031 15.4875 14.7241 15.1805 C14.4172 14.8736 13.9135 14.8736 13.6066 15.1805 Z M12.5914 22.822 C13.0243 22.822 13.3784 23.1761 13.3784 23.6089 C13.3784 24.0418 13.0243 24.3959 12.5914 24.3959 C12.1586 24.3959 11.8045 24.0418 11.8045 23.6089 C11.8045 23.1761 12.1586 22.822 12.5914 22.822 Z M6.29572 14.9523 C4.98935 14.9523 3.93482 16.0069 3.93482 17.3132 C3.93482 18.6196 4.98935 19.6741 6.29572 19.6741 C7.60208 19.6741 8.65661 18.6196 8.65661 17.3132 C8.65661 16.0069 7.60208 14.9523 6.29572 14.9523 Z M6.29572 16.5262 C6.72855 16.5262 7.08268 16.8804 7.08268 17.3132 C7.08268 17.746 6.72855 18.1002 6.29572 18.1002 C5.86288 18.1002 5.50875 17.746 5.50875 17.3132 C5.50875 16.8804 5.86288 16.5262 6.29572 16.5262 Z"/>'],
+  ['3x zoveel bezorgtijden', '<path transform="matrix(1 0 0 1 29.5425 33.5032)" fill-rule="nonzero" d="M4.72605 2.36303 C4.72605 3.66809 3.66809 4.72605 2.36303 4.72605 C1.05796 4.72605 0 3.66809 0 2.36303 C0 1.05796 1.05796 0 2.36303 0 C3.66809 0 4.72605 1.05796 4.72605 2.36303 Z"/><path transform="matrix(1 0 0 1 17.7273 33.5032)" fill-rule="nonzero" d="M4.72605 2.36303 C4.72605 3.66809 3.66809 4.72605 2.36303 4.72605 C1.05796 4.72605 0 3.66809 0 2.36303 C0 1.05796 1.05796 0 2.36303 0 C3.66809 0 4.72605 1.05796 4.72605 2.36303 Z"/><path transform="matrix(1 0 0 1 14.1824 19.325)" fill-rule="nonzero" d="M13.5879 0 C14.6942 0.000152317 15.2824 0.518382 15.3525 1.55469 C15.3607 1.67456 15.457 1.77237 15.5771 1.77246 L18.3135 1.77246 C25.9447 1.77246 25.9427 11.4569 25.9424 12.7393 L25.9424 12.7627 C25.9424 13.9442 24.5692 15.3594 23.3877 15.3594 L21.3018 15.3594 C21.1535 15.3593 21.0219 15.2664 20.9619 15.1309 C20.2868 13.6016 18.8495 12.9971 17.7227 12.9971 C17.1095 12.9971 16.4141 13.1605 15.793 13.5635 C15.5407 13.7272 15.3004 13.9302 15.083 14.1777 C14.8421 14.4521 14.629 14.7815 14.458 15.1719 C14.4089 15.2838 14.3 15.3594 14.1777 15.3594 L9.58496 15.3594 C9.38466 15.3594 9.20837 15.2315 9.12402 15.0498 C8.5609 13.8374 7.33207 12.9971 5.90723 12.9971 C4.48242 12.9972 3.25345 13.8373 2.69043 15.0498 C2.60608 15.2315 2.43077 15.3594 2.23047 15.3594 L1.77246 15.3594 C0.59111 15.3594 0.000162629 14.7691 0 13.5879 L0 6.45605 C1.05258 7.07363 2.27737 7.42969 3.58594 7.42969 C7.50629 7.42964 10.6846 4.25142 10.6846 0.331055 C10.6846 0.220075 10.6808 0.109735 10.6758 0 L13.5879 0 Z M16.54 3.30859 C16.0653 3.30859 15.793 3.50715 15.793 3.9873 L15.793 10.6416 C15.793 11.7057 15.9423 11.8364 16.4014 11.668 C16.6495 11.5769 17.1127 11.4609 17.7227 11.4609 C18.8942 11.4609 20.3024 11.9162 21.3545 12.9971 C21.4316 13.0764 21.6741 13.3491 21.7471 13.4297 C22.0221 13.7333 22.0799 13.8232 22.3643 13.8232 L23.2578 13.8232 C23.2875 13.8217 23.4699 13.8119 23.585 13.7529 C23.7164 13.6856 23.8675 13.576 24.0107 13.4297 C24.1539 13.2835 24.2636 13.1272 24.332 12.9883 C24.4024 12.8453 24.4028 12.6654 24.4033 12.5664 C24.4035 12.533 24.4035 12.5085 24.4062 12.498 C24.4064 11.8713 24.4005 9.61144 23.5498 7.30762 C23.1293 6.16869 22.5349 5.17214 21.7207 4.46777 C20.936 3.78906 19.8648 3.30859 18.3135 3.30859 L16.54 3.30859 Z"/><path transform="matrix(1 0 0 1 11.8828 13.7708)" fill-rule="evenodd" d="M5.88542 10.3583 C8.35574 10.3583 10.3583 8.35574 10.3583 5.88542 C10.3583 3.41509 8.35574 1.4125 5.88542 1.4125 C3.41509 1.4125 1.4125 3.41509 1.4125 5.88542 C1.4125 8.35574 3.41509 10.3583 5.88542 10.3583 Z M11.7708 5.88542 C11.7708 9.13584 9.13584 11.7708 5.88542 11.7708 C2.63499 11.7708 0 9.13584 0 5.88542 C0 2.63499 2.63499 0 5.88542 0 C9.13584 0 11.7708 2.63499 11.7708 5.88542 Z"/><path transform="matrix(0.9494 -0.3141 0.304 0.9527 15.9072 16.6776)" fill-rule="nonzero" d="M0 0.54981 C0 0.246158 0.246159 0 0.549811 0 L0.549811 0 C0.853463 0 1.09962 0.246159 1.09962 0.54981 L1.09962 4.60254 C1.09962 4.9062 0.853463 5.15235 0.549811 5.15235 L0.549811 5.15235 C0.246159 5.15235 0 4.90619 0 4.60254 L0 0.54981 Z"/><path transform="matrix(0.5667 0.824 -0.8143 0.5805 20.1665 18.5645)" fill-rule="nonzero" d="M0 0.555558 C0 0.248732 0.248732 0 0.555558 0 L0.555558 0 C0.862384 0 1.11112 0.248732 1.11112 0.555558 L1.11112 3.14771 C1.11112 3.45454 0.862384 3.70327 0.555558 3.70327 L0.555558 3.70327 C0.248732 3.70327 0 3.45454 0 3.14771 L0 0.555558 Z"/>'],
+  ['Reserveer je favoriete bezorgtijden', '<path transform="matrix(1 0 0 1 14.6694 15.299)" fill-rule="evenodd" d="M16.2226 9.25057e-06 C19.5937 -0.00590045 22.6609 2.8203 22.6609 6.86678 C22.6609 10.1846 21.0482 13.0237 19.1236 15.2979 C17.1949 17.577 14.8173 19.4466 13.0324 20.8198 C12.0236 21.596 10.6373 21.596 9.62847 20.8198 C7.84363 19.4466 5.46597 17.577 3.53727 15.2979 C1.61272 13.0238 0 10.1847 0 6.86683 C0 2.82035 3.06726 -0.00584856 6.43828 6.10559e-05 C8.21436 0.00317465 9.96809 0.789909 11.3305 2.39931 C12.6928 0.7899 14.4465 0.00312285 16.2226 9.25057e-06 Z"/>']
+];
+function familySheet(){
+ const delivery=s.model==='B'?'Altijd gratis bezorgd, ook kleine mandjes':'Altijd gratis bezorgd';
+ const rows=familyBenefits.slice();
+ const truck='<path transform="translate(5.474 5.474) scale(1.71053)" d="M8.25 17.25C8.25 16.8358 7.91421 16.5 7.5 16.5C7.08579 16.5 6.75 16.8358 6.75 17.25C6.75 17.6642 7.08579 18 7.5 18C7.91421 18 8.25 17.6642 8.25 17.25ZM17.25 17.25C17.25 16.8358 16.9142 16.5 16.5 16.5C16.0858 16.5 15.75 16.8358 15.75 17.25C15.75 17.6642 16.0858 18 16.5 18C16.9142 18 17.25 17.6642 17.25 17.25ZM3.75 13.5V7.5C3.75 6.25736 4.75736 5.25 6 5.25H11.625C12.6043 5.25 13.435 5.87657 13.7441 6.75H15C17.8995 6.75 20.25 9.10051 20.25 12V12.75C20.25 13.5574 19.9296 14.2914 19.4111 14.8301C19.1239 15.1284 18.649 15.1378 18.3506 14.8506C18.0524 14.5633 18.0439 14.0884 18.3311 13.79C18.5913 13.5197 18.75 13.1541 18.75 12.75V12C18.75 9.92893 17.0711 8.25 15 8.25H13.875V15.375C13.875 15.7892 13.5392 16.125 13.125 16.125H10.875C10.4608 16.125 10.125 15.7892 10.125 15.375C10.125 14.9608 10.4608 14.625 10.875 14.625H12.375V7.5C12.375 7.08579 12.0392 6.75 11.625 6.75H6C5.58579 6.75 5.25 7.08579 5.25 7.5V13.5C5.25 13.6907 5.32041 13.8634 5.4375 13.9961C5.7114 14.3067 5.68157 14.7807 5.37109 15.0547C5.06054 15.3286 4.58654 15.2988 4.3125 14.9883C3.96293 14.5921 3.75 14.07 3.75 13.5ZM9.75 17.25C9.75 18.4926 8.74264 19.5 7.5 19.5C6.25736 19.5 5.25 18.4926 5.25 17.25C5.25 16.0074 6.25736 15 7.5 15C8.74264 15 9.75 16.0074 9.75 17.25ZM18.75 17.25C18.75 18.4926 17.7426 19.5 16.5 19.5C15.2574 19.5 14.25 18.4926 14.25 17.25C14.25 16.0074 15.2574 15 16.5 15C17.7426 15 18.75 16.0074 18.75 17.25Z"/>';
+ rows.splice(3,0,[delivery,truck,true]);
+ const benefits=rows.map(([label,icon,highlight])=>`<li${highlight?' class="familyPerk"':''}><svg aria-hidden="true" width="38" height="38" viewBox="0 0 52 52" fill="currentColor">${icon}</svg><span>${label}</span></li>`).join('');
+ sheet('family','De voordelen van Picnic Family',`<ul class="benefits">${benefits}</ul>${primary('close','Sluiten')}`);
+}
 function info(k){
- const {m,bySlot}=calc();
+ const {m,due,today}=calc();
  if(k==='recycle')sheet(k,'Statiegeld &amp; recyclingbijdrage',
   `<div class="card">${row('Statiegeld tasjes',money(bagDeposit))}${row('Recyclingbijdrage tasjes',money(recycling))}${row('Totaal',money(bagDeposit+recycling),'',true)}</div>
   <p>Lever je de tasjes weer in? Dan krijg je je statiegeld terug. Met de recyclingbijdrage geven we tasjes een nieuw leven.</p>${primary('close','Begrepen')}`);
- if(k==='fee')sheet(k,m.label,`<p>${m.why}</p>
- <p>${bySlot?m.rule:`Onder ${money(m.limit)} betaal je ${money(m.fee)} ${s.model==='B'?'toeslag':'bezorgkosten'}. Vanaf ${money(m.limit)} ${m.rule}`}</p>
- <p>Je kunt bestellen vanaf ${money(m.min)} aan boodschappen.</p>${familyLink()}${primary('close','Begrepen')}`);
- if(k==='same'){
-   const details=s.view==='basket'&&s.chosen?.d===0
-     ?`Voor dit bezorgmoment betaal je ${money(slotPrice(0,s.chosen.i))}.`:sameDayDetails;
-   const extra=bySlot?'Er komen geen andere bezorgkosten bij.':s.model==='A'
-     ?'Dit bedrag komt boven op eventuele bezorgkosten.'
-     :'Dit bedrag komt boven op een eventuele toeslag voor een klein mandje.';
-   sheet(k,'Vandaag bezorgd',`<p>Bestel voor 12:00 en ontvang je boodschappen vanavond al.</p><p>${details} Ook met Family betaal je voor bezorging op dezelfde dag.</p><p>${extra}</p>${primary('close','Begrepen')}`);
+ if(k==='fee')sheet(k,s.model==='B'?`Nieuw: Bestel vanaf ${m.min/100} euro`:m.label,feeExplanation(s.model).map(p=>`<p>${p}</p>`).join('')+familyLink()+primary('close','Begrepen'));
+ if(k==='same'&&today&&s.view==='basket'){
+   const details=`We bezorgen je boodschappen vandaag tussen ${slotTime(s.chosen).replace(' - ',' en ')} voor ${money(due)}.`;
+   sheet(k,'Vandaag bezorgd',`<p>${details}</p>${primary('close','Begrepen')}`);
  }
- if(k==='family'){
- const benefit=s.model==='B'?'Met Picnic Family betaal je geen toeslag voor een klein mandje.':s.model==='A'?`Met Picnic Family betaal je geen standaard bezorgkosten, ook als je voor minder dan ${money(m.limit)} bestelt.`:'Met Picnic Family kies je zonder extra kosten een bezorgmoment vanaf morgen.';
- sheet(k,'Picnic Family',`<p>${benefit}</p><p>De recyclingbijdrage en de kosten voor bezorging op dezelfde dag blijven gelden.</p>
- <div class="tip">${ic('info',20)}<span>Je probeert Family alleen in dit voorbeeld. Je sluit geen abonnement af.</span></div>
- ${primary('member',s.member?'Verder zonder Family':'Probeer met Family')}${btn('close','Terug','secondary')}`);
- }
+ if(k==='family')familySheet();
 }
 function review(){
  const {total}=calc(),c=s.chosen;
@@ -563,24 +561,12 @@ function review(){
  <div class="card flex"><span class="payIcon">ING</span><span class="column"><span>Automatische afschrijving</span><span class="small">ING ···· 4217</span></span></div>
  ${primary('finish',`Afrekenen <span class="checkPrice">${money(total)}</span>`)}<p class="small center" style="margin-bottom:0">Je doet een oefenbestelling. Er wordt niets afgeschreven.</p>`);
 }
-function item(id){
- const [name,brand,size,price]=products[id];
- sheet('item',name,`${photo(id,'tile detail')}<div class="wrap detailInfo"><span><span class="price">${money(price)}</span><br><span class="small">${brand} · ${size}</span></span>
- ${iconBtn('favorite:'+id,'heart',s.favorites.has(id)?'Uit favorieten halen':'Aan favorieten toevoegen')}</div>
- ${s.q.has(id)?`<p>${s.q.get(id)} in je mandje</p>`:''}
- ${primary('add:'+id,'Voeg toe aan je mandje')}`);
- if(s.favorites.has(id)){ $('.sheet [data-do^="favorite"] svg').setAttribute('fill','#e1171e'); $('.sheet [data-do^="favorite"]').style.color='#e1171e'; }
-}
 function render(position='top'){
- const scroll=$('.scroll')?.scrollTop||0,rail=$('.rail')?.scrollLeft||0,datesX=$('.days')?.scrollLeft||0;
+ const datesX=$('.days')?.scrollLeft||0;
  closeModal(false);
- $('#notice').textContent='';
  app.innerHTML=({start:launcher,basket,slots,done})[s.view]();
  const area=$('.scroll');
  if(position==='end')area.scrollTop=area.scrollHeight;
- if(position==='keep')area.scrollTop=scroll;
-
- if($('.rail')&&position==='keep')$('.rail').scrollLeft=rail;
  if($('.days')){
   const strip=$('.days'),active=$('.chip.active');
   strip.scrollLeft=datesX;
@@ -598,11 +584,6 @@ function back(){
  if(s.view==='slots')returnBasket();
  else home();
 }
-function change(id,by){
- const next=(s.q.get(id)||0)+by;
- if(next>0)s.q.set(id,next);else s.q.delete(id);
- if(!calc().ok)s.chosen=null;
-}
 function act(key){
  const [action,value]=key.split(':'),id=Number(value);
  switch(action){
@@ -611,28 +592,8 @@ function act(key){
  case 'home':home();break;
  case 'return':returnBasket();break;
  case 'reset':fresh(s.model);break;
- case 'menu':sheet('menu','Mijn mandje',`${choice('reset','reload','Opnieuw beginnen','Herstel je oorspronkelijke mandje')}${choice('home','list','Kies een ander scenario')}${choice('family','family','Picnic Family',s.member?'Actief':'Bekijk de voordelen')}`);break;
- case 'fill':{
-  const area=$('#basket');
-  area.scrollTop=0;
-  area.querySelector('.qty button[data-do^="more:"], .rail button')?.focus({preventScroll:true});
-  break;
- }
- case 'item':item(id);break;
- case 'add':case 'more':case 'less':{
-  const adding=action!=='less',fromModal=action==='add',area=$('.scroll');
-  const end=area.scrollHeight-area.scrollTop-area.clientHeight<10;
-  change(id,adding?1:-1);
-  render(s.view==='basket'&&end?'end':'keep');
-  if(fromModal)notice(products[id][0]+' toegevoegd');
-  break;
- }
- case 'favorite':
-  if(s.favorites.has(id))s.favorites.delete(id);else s.favorites.add(id);
-  item(id);break;
+ case 'menu':sheet('menu','Mijn mandje',`${choice('reset','reload','Opnieuw beginnen')}${choice('home','list','Kies een ander scenario')}${choice('family','heart','Picnic Family','Bekijk de voordelen')}`);break;
  case 'family':case 'fee':case 'recycle':case 'same':info(action);break;
- case 'member':
-  s.member=!s.member;render(s.view==='basket'?'end':'keep');notice(s.member?'Je probeert Picnic Family':'Je bestelt weer zonder Family');break;
  case 'slots':
   if(!calc().ok)break;
   s.day=firstAvailableDay();s.view='slots';render();break;
